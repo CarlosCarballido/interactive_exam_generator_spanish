@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Exámenes Tipo Test</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>🎓 Generador de Exámenes Tipo Test</h1>
+
+  <div class="panel">
+
+    <div class="info">
+      1. Selecciona tu fichero <strong>preguntas.json</strong><br>
+      2. Indica cuántas preguntas quieres<br>
+      3. El sistema mezclará preguntas y respuestas automáticamente
+    </div>
+
+    <label>Cargar fichero JSON</label>
+    <input type="file" id="jsonFile" accept=".json">
+
+    <label>Número de preguntas del examen</label>
+    <input type="number" id="numQuestions" min="1" value="10">
+
+    <button onclick="generateExam()">🚀 Generar Examen</button>
+    <button onclick="generateExam(true)">📚 Generar con todas las preguntas</button>
+
+  </div>
+
+  <div id="examContainer" class="hidden">
+
+    <div class="top-bar">
+      <div class="counter" id="questionCounter"></div>
+
+      <div>
+        <button onclick="submitExam()">✅ Corregir examen</button>
+        <button onclick="resetExam()">🔄 Nuevo examen</button>
+      </div>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="score" id="score"></div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
